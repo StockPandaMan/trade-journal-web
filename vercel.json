@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/stock",
+      "destination": "https://push2.eastmoney.com/api/qt/ulist.np/get"
+    }
+  ]
+}

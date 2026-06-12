@@ -1,0 +1,119 @@
+/* ======= Global Reset ======= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #f0f2f5;
+  color: rgba(0,0,0,0.88);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ======= App Shell ======= */
+.app-shell { max-width: 1800px; margin: 0 auto; padding: 24px 32px; }
+.app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 0; }
+.app-header .subtitle { font-size: 14px; color: rgba(0,0,0,0.40); margin-left: 0; }
+
+/* Tab bar — inside header */
+.tab-bar { display: flex; gap: 4px; background: #f5f5f5; border-radius: 8px; padding: 3px; }
+.tab-item {
+  border: none; padding: 6px 20px; font-size: 14px; font-weight: 500;
+  cursor: pointer; background: transparent; color: rgba(0,0,0,0.55);
+  border-radius: 6px; transition: all 0.15s; outline: none; font-family: inherit;
+}
+.tab-item:hover { color: #1677ff; }
+.tab-item.active { background: #fff; color: #1677ff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+/* Trades tab toolbar */
+.tab-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+
+/* Filter tabs */
+.filter-tabs { display: flex; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid #e0e0e0; }
+.filter-tab {
+  border: none; padding: 6px 16px; font-size: 13px; font-weight: 500;
+  cursor: pointer; background: #fff; color: rgba(0,0,0,0.55);
+  transition: all 0.15s; outline: none; font-family: inherit;
+}
+.filter-tab:not(:last-child) { border-right: 1px solid #e0e0e0; }
+.filter-tab:hover { background: #f5f5f5; }
+.filter-tab.active { background: #1677ff; color: #fff; font-weight: 600; }
+.filter-tab.active.hold { background: #1677ff; }
+.filter-tab.active.track { background: #ad8b00; }
+.filter-tab.active.profit { background: #cf1322; }
+.filter-tab.active.loss { background: #389e0d; }
+
+/* ======= Target Table ======= */
+.target-card {
+  background: #fff; border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06); transition: box-shadow 0.2s;
+}
+.target-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.10); }
+
+.target-header {
+  display: grid;
+  grid-template-columns: 40px 220px 80px 120px 110px 100px 90px 90px 80px 120px 80px 140px 120px;
+  align-items: center; gap: 10px; padding: 14px 20px;
+  cursor: pointer; background: #fff; user-select: none; transition: background 0.15s;
+}
+.target-header:hover { background: #fafafa; }
+.target-header .expand-icon {
+  transition: transform 0.2s; display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 18px; height: 18px; font-size: 11px;
+  color: rgba(0,0,0,0.35); line-height: 1; vertical-align: middle; flex-shrink: 0;
+}
+.target-header .expand-icon.open { transform: rotate(90deg); }
+.target-header .target-name { font-weight: 600; font-size: 15px; letter-spacing: 0.3px; }
+.target-header .target-code { font-size: 13px; color: rgba(0,0,0,0.35); margin-left: 8px; }
+
+.target-actions { display: flex; gap: 4px; align-items: center; }
+
+.target-col-headers {
+  display: grid;
+  grid-template-columns: 40px 220px 80px 120px 110px 100px 90px 90px 80px 120px 80px 140px 120px;
+  align-items: center; gap: 10px; padding: 8px 20px;
+  font-size: 12px; font-weight: 500; color: rgba(0,0,0,0.35);
+  background: #fafafa; border-bottom: 1px solid #f0f0f0;
+}
+
+/* ======= Trade Table ======= */
+.trade-table-wrap { overflow-x: auto; }
+.trade-table { min-width: 1600px; width: 100%; border-collapse: collapse; font-size: 13px; }
+.trade-table th {
+  position: sticky; top: 0; background: #fafafa;
+  font-weight: 600; font-size: 12px; color: rgba(0,0,0,0.40);
+  padding: 10px 8px; text-align: left;
+  border-bottom: 2px solid #f0f0f0; white-space: nowrap; letter-spacing: 0.3px;
+}
+.trade-table td {
+  padding: 9px 8px; border-bottom: 1px solid #f5f5f5;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.trade-table tr:hover td { background: #fafafa; }
+.trade-table tbody tr:last-child td { border-bottom: none; }
+
+.inline-input { width: 90px; border: 1px solid #e0e0e0; border-radius: 6px; padding: 4px 8px; font-size: 13px; background: #fff; }
+.inline-input:focus { border-color: #1677ff; outline: none; box-shadow: 0 0 0 2px rgba(22,119,255,0.12); }
+
+/* PNL colors */
+.pnl-profit { color: #cf1322; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pnl-loss { color: #389e0d; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pnl-neutral { color: rgba(0,0,0,0.55); font-variant-numeric: tabular-nums; }
+
+.remark-text { font-size: 12px; color: rgba(0,0,0,0.35); font-style: italic; padding: 4px 10px 8px 44px; line-height: 1.5; }
+
+.pagination { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 20px; font-size: 14px; color: rgba(0,0,0,0.55); }
+.pagination .ant-btn { min-width: 36px; height: 32px; }
+
+.add-trade-row { padding: 12px 20px; border-top: 1px solid #f5f5f5; }
+
+.price-refresh-hint { font-size: 13px; color: #d48806; background: #fffbe6; padding: 3px 12px; border-radius: 12px; }
+
+/* Status Select */
+.status-select .ant-select-selection-item { text-overflow: unset !important; overflow: visible !important; }
+.status-select .ant-select-arrow { color: rgba(0,0,0,0.25); }
+
+/* Scrollbar */
+::-webkit-scrollbar { height: 6px; width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #bbb; }
