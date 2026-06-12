@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/trade-journal-web/' : '/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -20,4 +21,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))
